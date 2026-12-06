@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Manas Roy | SRE Engineer</title>
+<style>
+:root{--bg:#09090b;--card:#18181b;--text:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--accent:#10b981;--accent2:#059669;--chip:#064e3b;--chiptext:#a7f3d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8fafc;--card:#fff;--text:#18181b;--muted:#52525b;--line:#e4e4e7;--chip:#d1fae5;--chiptext:#065f46}}
+:root[data-theme="light"]{--bg:#f8fafc;--card:#fff;--text:#18181b;--muted:#52525b;--line:#e4e4e7;--chip:#d1fae5;--chiptext:#065f46}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);animation:gridmove 12s linear infinite}
+@keyframes gridmove{to{background-position:0 56px,56px 0}}
+.spot{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.scan{position:fixed;left:0;right:0;height:140px;z-index:0;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--accent) 7%,transparent),transparent);animation:scan 9s linear infinite}
+@keyframes scan{from{top:-140px}to{top:100%}}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.18;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--accent);top:-120px;left:-120px}
+.b2{width:360px;height:360px;background:#0ea5e9;bottom:-100px;right:-100px;animation-delay:-7s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:6px 12px;border-radius:8px;transition:.25s}
+nav a:hover{color:var(--accent);background:var(--card)}
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:90px 0 40px;text-align:center}
+
+.avatar{position:relative;width:190px;height:190px;margin:0 auto 22px;animation:rise .9s both,bob 5s 1s ease-in-out infinite;transition:transform .2s}
+.avatar::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),#0ea5e9,#a78bfa,var(--accent));animation:spin 6s linear infinite;filter:blur(1px)}
+.avatar::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px dashed var(--accent);opacity:.35;animation:spin 18s linear infinite reverse}
+.avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg);display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero h1{font-size:clamp(2.4rem,8vw,4rem);margin:0;background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s both}
+.role{font-size:1.3rem;color:var(--accent);font-weight:600;min-height:2em;margin:8px 0;animation:rise .9s .15s both}
+.role::after{content:"|";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero p{max-width:620px;margin:0 auto 20px;color:var(--muted);animation:rise .9s .3s both}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;animation:rise .9s .45s both}
+.links a{padding:10px 20px;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;background:var(--card);transition:.25s}
+.links a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.links a.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(16,185,129,.35)}
+section{margin-top:60px;scroll-margin-top:70px}
+h2{font-size:1.3rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 30px rgba(16,185,129,.12)}
+.card h3{margin:0;font-size:1.05rem}
+.meta{font-size:.85rem;color:var(--accent);margin:2px 0 8px}
+.card p{margin:0;color:var(--muted)}
+ul{margin:0;padding-left:20px;color:var(--muted)}li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--chip);color:var(--chiptext);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;transition:.25s}
+.chips span:hover{transform:scale(1.12) rotate(-2deg);background:var(--accent);color:#fff}
+
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--accent),#0ea5e9,#a78bfa);background-size:100% 200%;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:0 200%}}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-30px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 12px var(--accent)}
+.jh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.logo{flex:none;position:relative;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;letter-spacing:.5px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 18px color-mix(in srgb,var(--c1) 55%,transparent);transition:.4s;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:.7s}
+.job:hover .logo{transform:rotate(-6deg) scale(1.1)}
+.job:hover .logo::after{transform:translateX(120%)}
+.jt{flex:1;min-width:0}
+.jt h3{margin:0;font-size:1.1rem}
+.jt .co{font-weight:700;color:var(--accent);font-size:.92rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.live{color:#fff;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:pulse 2.2s infinite}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:6px;border:1px solid var(--line);color:var(--chiptext);background:var(--chip)}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+footer{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
+#cb{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50}
+#cbBtn{width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:26px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 20px rgba(16,185,129,.4);transition:.3s;animation:pulse 2.4s infinite}
+#cbBtn:hover{transform:scale(1.1)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 14px rgba(16,185,129,0)}}
+#cbWin{position:absolute;bottom:76px;right:0;width:350px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 140px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#cbWin.open{display:flex;animation:rise .35s both}
+.cbh{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.cbh button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+#cbMsgs{flex:1;overflow-y:auto;padding:14px}
+.m{background:var(--line);color:var(--text);padding:10px 12px;border-radius:12px;margin-bottom:10px;max-width:88%;font-size:.9rem;white-space:pre-line;word-wrap:break-word;animation:rise .3s both}
+.m.u{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-left:auto}
+.cbi{padding:12px;border-top:1px solid var(--line)}
+.cbi .chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cbi .chipsrow button{font-size:.75rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.cbi .row{display:flex;gap:8px}
+.cbi input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+.cbi .send{padding:10px 14px;border:none;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="grid"></div><div class="scan"></div><div class="spot" id="spot"></div><canvas id="bg"></canvas>
+<nav><a href="#about">Home</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<main>
+<header class="hero" id="about">
+  <div class="avatar" id="avatar"><img alt="Manas Roy" src="data:image/jpeg;base64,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" /></div>
+  <h1>Manas Roy</h1>
+  <div class="role" id="role"></div>
+  <p>Engineer with hands-on experience in infrastructure automation, cloud operations and emerging AI applications. Passionate about deploying and optimizing LLMs, RAG and AI workflows.</p>
+  <div class="links">
+    <a class="primary" href="mailto:tikkuroy@gmail.com">Email me</a>
+    <a href="https://www.linkedin.com/in/manas-roy-4a0896232/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/MROYNINJA?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<section id="experience">
+  <h2 class="rv">Experience</h2>
+  <div class="tl">
+  <div class="card job rv"><div class="jh"><div class="logo" style="--c1:#6a1fd0;--c2:#3b0a8f">BT</div><div class="jt"><h3>SRE Engineer<span class="pill live">● CURRENT</span></h3><div class="co">BT Group</div><div class="meta" style="margin:0">Kolkata · Feb 2026 – Present</div></div></div>
+    <ul><li>Support Salesforce-based services: application health, availability and performance</li><li>Palo Alto firewall monitoring, traffic analysis, policies and NAT rules</li><li>Cisco troubleshooting (routing, BGP/OSPF, VLANs) and Cisco TAC case management</li><li>Python/Bash automation, alert tuning, runbooks/SOPs and post-incident RCA</li></ul><div class="tags"><span>Salesforce</span><span>Palo Alto</span><span>Cisco</span><span>BGP/OSPF</span><span>Python</span><span>Bash</span><span>RCA</span></div></div>
+  <div class="card job rv"><div class="jh"><div class="logo" style="--c1:#f59e0b;--c2:#dc2626">AR</div><div class="jt"><h3>AI Trainee Engineer</h3><div class="co">ARCAP REIT AI Solutions</div><div class="meta" style="margin:0">Remote · Aug 2025 – Dec 2025</div></div></div>
+    <ul><li>ML, NLP, computer vision and recommendation systems</li><li>Predictive modeling with Python, SQL and R; AI deployment on the cloud</li></ul><div class="tags"><span>Machine Learning</span><span>NLP</span><span>Computer Vision</span><span>Python</span><span>SQL</span><span>R</span><span>ROS</span></div></div>
+  <div class="card job rv"><div class="jh"><div class="logo" style="--c1:#0ea5e9;--c2:#1d4ed8">LD</div><div class="jt"><h3>Cloud Infrastructure Operations Engineer</h3><div class="co">Linde PLC</div><div class="meta" style="margin:0">Kolkata · Jun 2024 – Jul 2025</div></div></div>
+    <ul><li>Managed Windows and Citrix servers with SCOM</li><li>Automated workflows with Python, Shell and Ansible</li><li>Load balancing R&amp;D that improved uptime and reliability</li></ul><div class="tags"><span>SCOM</span><span>Citrix</span><span>Ansible</span><span>Python</span><span>Shell</span><span>Load Balancing</span></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="rv">Skills</h2>
+  <div class="chips rv"><span>Python</span><span>SQL</span><span>Data Analysis</span><span>Machine Learning</span><span>LLMs</span><span>RAG Pipelines</span><span>OpenAI API</span><span>Cloud Computing</span><span>Data Visualization</span><span>Linux Servers</span><span>Shell Scripting</span><span>Ansible</span><span>SCOM</span></div>
+</section>
+
+<section id="projects">
+  <h2 class="rv">Projects</h2>
+  <div class="card rv"><h3>Brain Tumor Detection Using Deep Learning</h3><p>CNN and ANN models to detect tumors from MRI scans, built with a 5-member team.</p></div>
+  <div class="card rv"><h3>LSTM-Based Load Balancing in SCOM</h3><p>Predictive load balancing with LSTM on Citrix monitoring data and SCOM logs, automated with Ansible and Python.</p></div>
+  <div class="card rv"><h3>Scene Classification of Remote Sensing Images</h3><p>CNNs, hybrid models and feature fusion to classify urban, agricultural and forest scenes.</p></div>
+</section>
+
+<section id="education">
+  <h2 class="rv">Education &amp; Certifications</h2>
+  <div class="card rv"><h3>M.Tech, Computer Science Engineering</h3><div class="meta">Sikkim Manipal Institute of Technology · 2023 – 2025</div></div>
+  <div class="card rv"><h3>B.Tech, Computer Science Engineering</h3><div class="meta">Techno India University, Kolkata · 2020 – 2023</div></div>
+  <div class="card rv"><h3>Certifications</h3><ul><li>Data Science &amp; AI Masters 2026, From Python to Gen AI (Udemy)</li><li>AI and ML in Geospatial Data Analysis (ISRO, 2025)</li><li>Creators of the Metaverse (Meta, 2023)</li><li>Getting Started with Cloud Operations (Amazon, 2022)</li></ul></div>
+</section>
+
+<section id="contact">
+  <h2 class="rv">Contact</h2>
+  <div class="card rv"><p>Let’s connect: <a style="color:var(--accent)" href="mailto:tikkuroy@gmail.com">tikkuroy@gmail.com</a> · Kolkata, India</p></div>
+</section>
+<footer>© Manas Roy</footer>
+</main>
+
+<div id="cb">
+  <div id="cbWin">
+    <div class="cbh"><span>Manas AI Assistant</span><button id="cbX" aria-label="Close chat">&times;</button></div>
+    <div id="cbMsgs"></div>
+    <div class="cbi"><div class="chipsrow" id="cbChips"></div>
+      <div class="row"><input id="cbIn" placeholder="Ask about Manas’s work..." /><button class="send" id="cbSend">Send</button></div></div>
+  </div>
+  <button id="cbBtn" aria-label="Open chat">💬</button>
+</div>
+
+<script>
+document.documentElement.classList.add("js");
+// Typing role
+(function(){
+  var roles=["SRE Engineer","Cloud & Automation","AI & LLM Enthusiast"],i=0,j=0,del=false,el=document.getElementById("role");
+  function t(){var w=roles[i];el.textContent=w.slice(0,j);
+    if(!del&&j<w.length){j++;setTimeout(t,90)}
+    else if(!del){del=true;setTimeout(t,1400)}
+    else if(j>0){j--;setTimeout(t,45)}
+    else{del=false;i=(i+1)%roles.length;setTimeout(t,300)}}
+  t();
+})();
+// Reveal on scroll
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+// Photo tilt on mouse move
+(function(){var a=document.getElementById("avatar");if(!a||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  document.addEventListener("mousemove",function(e){var x=(e.clientX/innerWidth-.5)*16,y=(e.clientY/innerHeight-.5)*-16;a.style.transform="perspective(600px) rotateY("+x+"deg) rotateX("+y+"deg)"})})();
+
+// Tech background: particle network + cursor spotlight
+(function(){
+  var cv=document.getElementById("bg"),sp=document.getElementById("spot");if(!cv)return;
+  var cx=cv.getContext("2d"),W,H,pts=[],mx=-999,my=-999,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,run=true;
+  function col(){return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#10b981"}
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    var n=Math.min(90,Math.floor(W*H/16000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.6+.6})}
+  function draw(){if(!run)return;cx.clearRect(0,0,W,H);var c=col();
+    for(var i=0;i<pts.length;i++){var a=pts[i];if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+      var dm=Math.hypot(a.x-mx,a.y-my);
+      if(dm<160&&!reduce){a.x+=(a.x-mx)*.004;a.y+=(a.y-my)*.004}
+      cx.globalAlpha=.7;cx.fillStyle=c;cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill();
+      for(var j=i+1;j<pts.length;j++){var b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<130){cx.globalAlpha=(1-d/130)*.35;cx.strokeStyle=c;cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+      if(dm<170){cx.globalAlpha=(1-dm/170)*.6;cx.strokeStyle=c;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}}
+    cx.globalAlpha=1;if(!reduce)requestAnimationFrame(draw)}
+  addEventListener("resize",function(){size();if(reduce)draw()});
+  addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;sp.style.setProperty("--mx",mx+"px");sp.style.setProperty("--my",my+"px")});
+  document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run&&!reduce)draw()});
+  size();draw();
+})();
+// Chatbot
+(function(){
+  var KB=[
+    [["hi","hello","hey"],"Hello! 👋 Ask me about Manas’s experience, skills, projects, education, certifications or contact details."],
+    [["about","who","summary"],"Manas Roy is an SRE Engineer in Kolkata with hands-on experience in infrastructure automation, monitoring and cloud operations, plus LLM and RAG work in Python."],
+    [["current","now","bt","sre","salesforce","palo alto","cisco","network"],"Manas is an SRE Engineer at BT Group (Feb 2026 – Present): Salesforce service monitoring, Palo Alto firewalls, Cisco networking and TAC cases, Python/Bash automation, runbooks and RCA."],
+    [["experience","work","job","career","intern","internship"],"• SRE Engineer, BT Group (Feb 2026 – Present)\n• AI Trainee Engineer, ARCAP REIT AI Solutions (Aug – Dec 2025)\n• Cloud Infrastructure Operations Engineer, Linde PLC (Jun 2024 – Jul 2025)"],
+    [["linde","scom","citrix","ansible"],"At Linde PLC, Manas managed Windows/Citrix servers with SCOM, automated workflows with Python, Shell and Ansible, and ran load balancing R&D that improved uptime."],
+    [["arcap","trainee"],"At ARCAP REIT AI Solutions, Manas worked on ML, NLP, computer vision, recommendation systems, predictive modeling and AI deployment."],
+    [["skill","skills","tech","python","sql","linux","stack"],"Python, SQL, Data Analysis, Machine Learning, LLMs, RAG Pipelines, OpenAI API, Cloud Computing, Data Visualization, Linux Servers, Shell Scripting and Ansible."],
+    [["ai","llm","rag","openai","machine learning","ml"],"Manas has deployed LLMs and vector-based RAG systems, and works with the OpenAI API, prompt engineering and agentic workflows."],
+    [["project","projects","brain","tumor","lstm","remote sensing"],"• Brain Tumor Detection (CNN/ANN on MRI scans)\n• LSTM-Based Load Balancing in SCOM\n• Scene Classification of Remote Sensing Images"],
+    [["education","degree","study","college","university","m.tech","b.tech"],"• M.Tech CSE, Sikkim Manipal Institute of Technology (2023 – 2025)\n• B.Tech CSE, Techno India University (2020 – 2023)\n• Diploma CSE, Techno India University (2017 – 2020)"],
+    [["certification","certifications","certificate","course","udemy","isro","meta","amazon"],"• Data Science & AI Masters 2026 (Udemy)\n• AI and ML in Geospatial Data Analysis (ISRO, 2025)\n• Creators of the Metaverse (Meta, 2023)\n• Getting Started with Cloud Operations (Amazon, 2022)"],
+    [["contact","email","mail","reach","hire","hiring"],"You can reach Manas at tikkuroy@gmail.com. He is based in Kolkata, India."],
+    [["github","repo","code"],"Manas’s code is at github.com/MROYNINJA."],
+    [["linkedin"],"Connect on LinkedIn: linkedin.com/in/manas-roy-4a0896232"],
+    [["language","languages"],"Manas speaks English, Bengali and Hindi."],
+    [["thanks","thank","bye"],"You’re welcome! Ask anything else about Manas anytime."]
+  ];
+  var DEF="I can help with Manas’s experience, skills, projects, education, certifications or contact details. What would you like to know?";
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+  function reply(q){q=q.toLowerCase();var best=null,bs=0;
+    KB.forEach(function(e){var s=0;e[0].forEach(function(k){if(new RegExp("(^|[^a-z0-9])"+esc(k)+"($|[^a-z0-9])").test(q))s+=k.length>3?2:1});if(s>bs){bs=s;best=e[1]}});
+    return best||DEF}
+  var win=document.getElementById("cbWin"),msgs=document.getElementById("cbMsgs"),inp=document.getElementById("cbIn");
+  function add(t,u){var d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+  function send(t){t=(t||inp.value).trim();if(!t)return;add(t,true);inp.value="";setTimeout(function(){add(reply(t))},450)}
+  add("Hi! I’m Manas’s AI assistant. Ask me about his experience, skills, projects, education or contact details.");
+  [["Experience","Tell me about his experience"],["Skills","What are his skills?"],["Projects","What projects has he built?"],["Contact","How can I contact him?"]].forEach(function(c){
+    var b=document.createElement("button");b.textContent=c[0];b.onclick=function(){send(c[1])};document.getElementById("cbChips").appendChild(b)});
+  document.getElementById("cbBtn").onclick=function(){win.classList.toggle("open");if(win.classList.contains("open"))inp.focus()};
+  document.getElementById("cbX").onclick=function(){win.classList.remove("open")};
+  document.getElementById("cbSend").onclick=function(){send()};
+  inp.addEventListener("keypress",function(e){if(e.key==="Enter")send()});
+})();
+</script>
+</body>
+</html>
